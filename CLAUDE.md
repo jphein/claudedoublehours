@@ -60,5 +60,5 @@ gnome-extensions pack --extra-source=schemas/ --force
 
 - GNOME Shell extensions cannot be hot-reloaded on Wayland — must log out/in
 - St CSS is NOT web CSS: no flexbox, no `var()`, limited selectors
-- **NEVER use `ease()` + `onComplete`** — if GC sweeps the actor mid-transition, GJS tries to invoke the JS callback during the sweep phase, causing compositor deadlock (black screen). Use `ease()` (no callback) + `GLib.timeout_add()` for follow-up actions instead
+- **NEVER use `ease()` + `onComplete`** — if GC sweeps the actor mid-transition, GJS tries to invoke the JS callback during the sweep phase, causing compositor deadlock (black screen). Use `ease()` (no callback) + `GLib.timeout_add()` for follow-up actions instead. Mechanism: `tests/check-no-ease-oncomplete.sh` (fails on any `onComplete` in `*.js`; run by `install.sh` before it copies files)
 - The compiled `gschemas.compiled` binary is committed for easy manual install; regenerate with `glib-compile-schemas schemas/`
