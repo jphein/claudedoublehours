@@ -7,6 +7,9 @@ UUID="claude-2x-hours@claude"
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+# Refuse to install code that breaks the ease() + onComplete rule (CLAUDE.md)
+"$SCRIPT_DIR/tests/check-no-ease-oncomplete.sh" "$SCRIPT_DIR"
+
 # Compile schemas
 echo "Compiling schemas..."
 glib-compile-schemas "$SCRIPT_DIR/schemas/"
